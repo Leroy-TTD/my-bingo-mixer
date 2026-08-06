@@ -1,21 +1,34 @@
 interface BingoModalProps {
   onDismiss: () => void;
+  onRestart: () => void;
 }
 
-export function BingoModal({ onDismiss }: BingoModalProps) {
+export function BingoModal({ onDismiss, onRestart }: BingoModalProps) {
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white rounded-xl p-6 max-w-xs w-full text-center shadow-xl animate-[bounce_0.5s_ease-out]">
-        <div className="text-5xl mb-4">🎉</div>
-        <h2 className="text-3xl font-bold text-amber-500 mb-2">BINGO!</h2>
-        <p className="text-gray-600 mb-6">You completed a line!</p>
-        
-        <button
-          onClick={onDismiss}
-          className="w-full bg-accent text-white font-semibold py-3 px-6 rounded-lg active:bg-accent-light transition-colors"
-        >
-          Keep Playing
-        </button>
+    <div className="modal-backdrop" role="presentation">
+      <div
+        className="celebration-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="bingo-modal-title"
+        aria-describedby="bingo-modal-description"
+      >
+        <p className="celebration-kicker">Nice one</p>
+        <h2 className="celebration-title" id="bingo-modal-title">
+          BINGO!
+        </h2>
+        <p className="celebration-copy" id="bingo-modal-description">
+          You closed a full line. Keep roaming for extra matches or reshuffle the room with a brand-new card.
+        </p>
+
+        <div className="celebration-actions">
+          <button type="button" onClick={onDismiss} className="marker-button marker-button-secondary" autoFocus>
+            Keep playing
+          </button>
+          <button type="button" onClick={onRestart} className="marker-button">
+            Start fresh
+          </button>
+        </div>
       </div>
     </div>
   );

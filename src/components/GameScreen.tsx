@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { BingoSquareData } from '../types';
 import { BingoBoard } from './BingoBoard';
 
@@ -16,39 +17,94 @@ export function GameScreen({
   onSquareClick,
   onReset,
 }: GameScreenProps) {
+  const [showRestartPrompt, setShowRestartPrompt] = useState(false);
+  const markedSquares = board.filter((square) => square.isMarked && !square.isFreeSpace).length;
+
+  function handleSquarePress(squareId: number) {
+    if (showRestartPrompt) {
+      setShowRestartPrompt(false);
+    }
+
+    onSquareClick(squareId);
+  }
+
   return (
-    <div className="flex flex-col min-h-full bg-gray-50">
-      {/* Header */}
-      <header className="flex items-center justify-between p-3 bg-white border-b border-gray-200">
-        <button
-          onClick={onReset}
-          className="text-gray-500 text-sm px-3 py-1.5 rounded active:bg-gray-100"
-        >
-          ← Back
-        </button>
-        <h1 className="font-bold text-gray-900">Bingo Mixer</h1>
-        <div className="w-16"></div>
-      </header>
+    <div className="app-shell">
+      <div className="notebook-page">
+        <section className="paper-panel game-layout">
+          <div className="game-main">
+            <header className="game-header">
+              <div>
+                <p className="hero-eyebrow">Current card</p>
+                <h1 className="game-title">Bingo Mixer</h1>
+              </div>
 
-      {/* Instructions */}
-      <p className="text-center text-gray-500 text-sm py-2 px-4">
-        Tap a square when you find someone who matches it.
-      </p>
+              <div className="header-actions">
+                <span className="status-chip">{markedSquares} / 24 marked</span>
+                <button
+                  type="button"
+                  className="marker-button marker-button-secondary"
+                  onClick={() => setShowRestartPrompt((current) => !current)}
+                  aria-expanded={showRestartPrompt}
+                  aria-controls="restart-panel"
+                >
+                  New card
+                </button>
+              </div>
+            </header>
 
-      {/* Bingo indicator */}
-      {hasBingo && (
-        <div className="bg-amber-100 text-amber-800 text-center py-2 font-semibold text-sm">
-          🎉 BINGO! You got a line!
-        </div>
-      )}
+            <div className="helper-strip">
+              <p>
+                {hasBingo
+                  ? 'Line complete. Keep mingling for extra squares or shuffle a fresh card.'
+                  : 'Tap a square when you find a match. Your current card stays put if you refresh.'}
+              </p>
+            </div>
 
-      {/* Board */}
-      <div className="flex-1 flex items-center justify-center p-3">
-        <BingoBoard
-          board={board}
-          winningSquareIds={winningSquareIds}
-          onSquareClick={onSquareClick}
-        />
+            {showRestartPrompt && (
+              <div className="restart-sheet" id="restart-panel">
+                <p className="restart-title">Start over?</p>
+                <p className="restart-copy">This clears the current card and sends you back to the cover page.</p>
+                <div className="restart-actions">
+                  <button
+                    type="button"
+                    className="marker-button marker-button-secondary"
+                    onClick={() => setShowRestartPrompt(false)}
+                  >
+                    Keep this card
+                  </button>
+                  <button type="button" className="marker-button" onClick={onReset}>
+                    Yes, start fresh
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {hasBingo && (
+              <div className="bingo-banner" role="status" aria-live="polite">
+                <span className="bingo-banner-star" aria-hidden="true">
+                  ★
+                </span>
+                Bingo line unlocked
+              </div>
+            )}
+
+            <BingoBoard
+              board={board}
+              winningSquareIds={winningSquareIds}
+              onSquareClick={handleSquarePress}
+            />
+          </div>
+
+          <aside className="session-note">
+            <p className="info-card-label">Field notes</p>
+            <ul className="note-list">
+              <li>Ask follow-up questions when someone matches a square.</li>
+              <li>The center space is already free, so a diagonal is always in play.</li>
+              <li>Marked a square by mistake? Tap it again to undo it.</li>
+            </ul>
+          </aside>
+        </section>
       </div>
     </div>
   );
