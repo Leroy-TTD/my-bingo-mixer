@@ -1,0 +1,6 @@
+{
+  "event": "stop",
+  "command": "npm run test",
+  "onFailure": "block",
+  "message": "Tests are failing. Fix all failures before this task can be considered done."
+}

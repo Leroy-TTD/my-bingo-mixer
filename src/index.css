@@ -588,6 +588,352 @@ button {
     margin: 0.8rem 0 0;
     color: rgb(34 49 63 / 0.88);
   }
+
+  /* ── Card Deck Shuffle mode ─────────────────────────────────────── */
+
+  @keyframes card-fly-right {
+    0% { transform: translateX(0) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translateX(140%) rotate(22deg) scale(0.9); opacity: 0; }
+  }
+
+  @keyframes card-fly-left {
+    0% { transform: translateX(0) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translateX(-140%) rotate(-22deg) scale(0.9); opacity: 0; }
+  }
+
+  @keyframes card-in {
+    0% { transform: translateY(18px) scale(0.96) rotate(-1deg); opacity: 0; }
+    100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  @keyframes card-deal {
+    0% { transform: translateY(60px) scale(0.88) rotate(6deg); opacity: 0; }
+    60% { opacity: 1; }
+    100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .deck-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: clamp(1rem, 3vw, 2rem);
+    animation: paper-pop 0.45s ease-out both;
+  }
+
+  .deck-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .deck-back-btn {
+    flex-shrink: 0;
+    font-size: 1rem;
+    padding: 0.6rem 1rem;
+  }
+
+  .deck-shuffle-btn {
+    flex-shrink: 0;
+    font-size: 1rem;
+    padding: 0.6rem 1rem;
+  }
+
+  .deck-progress-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    align-items: center;
+  }
+
+  .deck-counter {
+    font-family: var(--font-hand);
+    font-size: 1rem;
+    color: var(--doodle);
+    letter-spacing: 0.06em;
+  }
+
+  .deck-progress-bar {
+    width: 100%;
+    max-width: 16rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    border: 2px solid rgb(34 49 63 / 0.55);
+    background: rgb(255 255 255 / 0.6);
+    overflow: hidden;
+  }
+
+  .deck-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--sky), var(--leaf));
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  .deck-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 22rem;
+    perspective: 900px;
+  }
+
+  .deck-ghost {
+    position: absolute;
+    width: min(100%, 34rem);
+    height: 20rem;
+    border: 3px solid rgb(34 49 63 / 0.72);
+    border-radius: 2rem;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.6), rgb(244 228 189 / 0.7));
+    box-shadow: 0 14px 0 rgb(34 49 63 / 0.1);
+  }
+
+  .deck-ghost-3 {
+    transform: rotate(-3.5deg) translateY(16px);
+    z-index: 1;
+  }
+
+  .deck-ghost-2 {
+    transform: rotate(2.2deg) translateY(8px);
+    z-index: 2;
+  }
+
+  .deck-card {
+    position: relative;
+    z-index: 3;
+    width: min(100%, 34rem);
+    min-height: 20rem;
+    border: 3px solid rgb(34 49 63 / 0.92);
+    border-radius: 2rem;
+    padding: 2rem 1.75rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    text-align: left;
+    box-shadow: 0 18px 0 rgb(34 49 63 / 0.13), 0 6px 32px rgb(34 49 63 / 0.1);
+  }
+
+  .deck-card::after {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 2px dashed rgb(72 91 108 / 0.18);
+    border-radius: 1.5rem;
+    pointer-events: none;
+  }
+
+  /* Face-down card (dealing state) */
+  .deck-card-back {
+    background: repeating-linear-gradient(
+      45deg,
+      rgb(117 185 242 / 0.22) 0px,
+      rgb(117 185 242 / 0.22) 2px,
+      transparent 2px,
+      transparent 14px
+    ),
+    linear-gradient(160deg, rgb(117 185 242 / 0.3), rgb(239 125 111 / 0.2));
+    align-items: center;
+    justify-content: center;
+    animation: card-in 0.28s ease-out both;
+  }
+
+  .deck-card-back-pattern {
+    font-size: 4rem;
+    color: rgb(34 49 63 / 0.18);
+    font-family: var(--font-display);
+    user-select: none;
+  }
+
+  /* Face-up card (active) */
+  .deck-card-face {
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.92) 0%, rgb(246 200 76 / 0.18) 100%);
+    animation: card-deal 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    cursor: default;
+  }
+
+  .deck-card-fly-right {
+    animation: card-fly-right 0.34s ease-in forwards;
+  }
+
+  .deck-card-fly-left {
+    animation: card-fly-left 0.34s ease-in forwards;
+  }
+
+  .deck-card-eyebrow {
+    font-family: var(--font-hand);
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--doodle);
+  }
+
+  .deck-card-question {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    line-height: 1.15;
+    color: var(--ink);
+    flex: 1;
+  }
+
+  .deck-card-badge {
+    position: absolute;
+    bottom: 1rem;
+    right: 1.25rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 999px;
+    border: 2px solid rgb(34 49 63 / 0.7);
+    background: rgb(255 255 255 / 0.7);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--doodle);
+  }
+
+  /* Score row inside progress wrap */
+  .deck-score-row {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 0.2rem;
+  }
+
+  .deck-score {
+    font-family: var(--font-hand);
+    font-size: 0.9rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    border: 2px solid currentColor;
+  }
+
+  .deck-score-pass {
+    color: rgb(40 130 60 / 0.85);
+    background: rgb(143 207 123 / 0.2);
+  }
+
+  .deck-score-fail {
+    color: rgb(180 55 40 / 0.85);
+    background: rgb(239 125 111 / 0.18);
+  }
+
+  /* Action buttons row */
+  .deck-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.25rem 0;
+  }
+
+  .deck-action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 1.5rem;
+    border: 3px solid rgb(34 49 63 / 0.88);
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-hand);
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.15s;
+    box-shadow: 0 6px 0 rgb(34 49 63 / 0.15);
+    min-width: 6rem;
+  }
+
+  .deck-action-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 0 rgb(34 49 63 / 0.15);
+  }
+
+  .deck-action-btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 rgb(34 49 63 / 0.15);
+  }
+
+  .deck-action-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .deck-action-fail {
+    background: linear-gradient(180deg, rgb(239 125 111 / 0.22), rgb(255 255 255 / 0.8));
+    color: rgb(140 40 30 / 0.9);
+  }
+
+  .deck-action-pass {
+    background: linear-gradient(180deg, rgb(143 207 123 / 0.28), rgb(255 255 255 / 0.8));
+    color: rgb(30 110 50 / 0.9);
+  }
+
+  .deck-action-icon {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+
+  .deck-action-label {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .deck-empty {
+    width: min(100%, 32rem);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: paper-pop 0.4s ease-out both;
+  }
+
+  .deck-empty-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--ink);
+  }
+
+  .deck-final-score {
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  .deck-final-pass,
+  .deck-final-fail {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    padding: 0.4rem 1.1rem;
+    border-radius: 999px;
+    border: 3px solid currentColor;
+  }
+
+  .deck-final-pass {
+    color: rgb(30 110 50 / 0.9);
+    background: rgb(143 207 123 / 0.25);
+  }
+
+  .deck-final-fail {
+    color: rgb(140 40 30 / 0.9);
+    background: rgb(239 125 111 / 0.2);
+  }
+
+  .deck-empty-copy {
+    margin: 0.6rem 0 0;
+    color: rgb(34 49 63 / 0.78);
+    font-size: 1.05rem;
+  }
+
+  .deck-hint {
+    text-align: center;
+    margin: 0;
+  }
 }
 
 @media (min-width: 760px) {

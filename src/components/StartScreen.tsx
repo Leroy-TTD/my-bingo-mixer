@@ -1,5 +1,7 @@
+import type { GameMode } from '../types';
+
 interface StartScreenProps {
-  onStart: () => void;
+  onStart: (mode: GameMode) => void;
 }
 
 export function StartScreen({ onStart }: StartScreenProps) {
@@ -18,8 +20,8 @@ export function StartScreen({ onStart }: StartScreenProps) {
 
           <div className="hero-grid">
             <section className="info-card info-card-tilt-left">
-              <p className="info-card-label">How to play</p>
-              <ul className="rule-list" aria-label="How to play">
+              <p className="info-card-label">Bingo Card</p>
+              <ul className="rule-list" aria-label="How to play Bingo">
                 <li>
                   <span className="rule-bullet">1</span>
                   Find someone who matches a square.
@@ -33,19 +35,31 @@ export function StartScreen({ onStart }: StartScreenProps) {
                   Complete a line and call your bingo.
                 </li>
               </ul>
+              <button onClick={() => onStart('bingo')} className="marker-button w-full mt-4">
+                Start bingo card
+              </button>
             </section>
 
             <section className="info-card info-card-tilt-right accent-card">
-              <p className="info-card-label">Room energy</p>
-              <p className="accent-copy">
-                Best with curious prompts, quick conversations, and a little competitive chaos.
-              </p>
-
-              <button onClick={onStart} className="marker-button w-full sm:w-auto">
-                Start new card
+              <p className="info-card-label">Card Deck Shuffle</p>
+              <ul className="rule-list" aria-label="How to play Card Deck Shuffle">
+                <li>
+                  <span className="rule-bullet">1</span>
+                  Everyone gets their own shuffled deck.
+                </li>
+                <li>
+                  <span className="rule-bullet">2</span>
+                  Tap the card to reveal a random question.
+                </li>
+                <li>
+                  <span className="rule-bullet">3</span>
+                  Find someone it fits — or own it yourself.
+                </li>
+              </ul>
+              <button onClick={() => onStart('card-deck')} className="marker-button w-full mt-4">
+                Shuffle the deck ✦
               </button>
-
-              <p className="micro-note">Handy on mobile. Fast to explain. Easy to pass around.</p>
+              <p className="micro-note">Solo or group. No board needed.</p>
             </section>
           </div>
         </section>
